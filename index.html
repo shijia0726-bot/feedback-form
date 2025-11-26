@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feedback Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Customer Feedback Form</h1>
+
+    <!-- Form Start -->
+    <form id="feedbackForm" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required minlength="2" />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+
+      <label for="ic">Malaysian Identity Card (IC)</label>
+      <input id="ic" name="ic" type="text" placeholder="YYMMDD-XX-XXXX"
+             pattern="\d{6}-\d{2}-\d{4}" required />
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" placeholder="e.g., 03-12345678 or 019-1234567"
+             pattern="^\d{2,4}-\d{7,8}$" required />
+
+      <label for="message">Message / Feedback</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <div id="formErrors" class="errors" aria-live="polite"></div>
+
+      <button type="submit">Submit</button>
+    </form>
+    <!-- Form End -->
+
+    <div id="success" class="success" hidden>Your feedback has been submitted. (Demo only)</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
